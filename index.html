@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCAD → 3MF</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="brand">
+          <h1>SCAD → 3MF</h1>
+          <p>Mở file OpenSCAD, chỉnh tham số, xem trước và tải về 3MF.</p>
+        </header>
+
+        <section class="card">
+          <div class="card-head"><h2>1. File SCAD</h2></div>
+          <label id="scad-drop" class="dropzone" for="scad-input">
+            <input id="scad-input" type="file" accept=".scad" multiple hidden />
+            <strong>Chọn file .scad</strong>
+            <span>hoặc kéo thả vào đây. Có thể chọn nhiều file nếu mô hình include/use file .scad khác.</span>
+          </label>
+          <div id="main-file-row" class="field" hidden>
+            <label for="main-file">File chính</label>
+            <select id="main-file"></select>
+          </div>
+          <div class="row">
+            <select id="example-select" aria-label="Mở file mẫu">
+              <option value="">Mở file mẫu…</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>2. Assets</h2>
+            <button id="assets-clear" type="button" class="link" hidden>Xoá tất cả</button>
+          </div>
+          <label id="assets-drop" class="dropzone small" for="assets-input">
+            <input id="assets-input" type="file" accept=".ttf,.otf,.stl,.off,.obj,.amf,.3mf,.dxf,.svg,.png,.csv,.json,.dat,.txt" multiple hidden />
+            <strong>Thêm font, mesh, ảnh…</strong>
+            <span>.ttf/.otf cho text(), .stl/.svg/.dxf cho import(), .png/.dat cho surface()</span>
+          </label>
+          <p id="assets-missing" class="warn" hidden></p>
+          <ul id="assets-list" class="file-list"></ul>
+        </section>
+
+        <section id="params-card" class="card" hidden>
+          <div class="card-head">
+            <h2>Tham số</h2>
+            <button id="reset-btn" type="button" class="link">Khôi phục mặc định</button>
+          </div>
+          <form id="params" autocomplete="off"></form>
+          <p id="no-params" class="muted" hidden>File này không khai báo tham số Customizer nào.</p>
+        </section>
+
+        <section id="actions" class="card actions" hidden>
+          <div class="field printer">
+            <label for="printer">Máy in</label>
+            <select id="printer">
+              <option value="bambu">Bambu Lab</option>
+              <option value="creality">Creality</option>
+              <option value="flashforge">Flashforge Creator</option>
+            </select>
+            <span id="printer-hint" class="desc"></span>
+          </div>
+          <label class="check"><input id="auto-render" type="checkbox" checked /> Tự động cập nhật preview</label>
+          <div class="row">
+            <button id="render-btn" type="button">Render preview</button>
+            <button id="export-btn" type="button" class="primary">Tải về .3mf</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div id="viewer" class="viewer"></div>
+        <div id="empty" class="overlay">Chưa có mô hình. Hãy mở một file .scad.</div>
+        <div id="busy" class="busy" hidden>
+          <span class="spinner"></span><span id="busy-text">Đang render…</span>
+          <button id="cancel-btn" type="button">Huỷ</button>
+        </div>
+        <div class="toolbar">
+          <button id="fit-btn" type="button" title="Căn khung nhìn">⤢ Căn khung</button>
+        </div>
+        <footer class="statusbar">
+          <span id="status">Sẵn sàng</span>
+          <span id="stats"></span>
+          <button id="log-btn" type="button" class="link">Log</button>
+        </footer>
+        <pre id="log" class="log" hidden></pre>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
